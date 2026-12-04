@@ -1,6 +1,7 @@
 const examples = [
   'timers', 'invalidation', 'tooltip', 'abort', 'filmstrip',
   'profiler-startup', 'wasm-debugger', 'dom-tree', 'console', 'network-priority', 'automation',
+  'input-timing', 'network-emulation',
 ];
 
 const name = process.argv[2];

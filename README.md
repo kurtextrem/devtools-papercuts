@@ -40,6 +40,8 @@ The following is only relevant if you want to reproduce (or contribute) cases (e
 | [`console`](repros/console.mjs) | Logging the same object with Runtime events off and on | Median time per log call and `Runtime.consoleAPICalled` count. |
 | [`network-priority`](repros/network-priority.mjs) | Four concurrent HTTP/2 downloads at equal urgency and with one request at higher initial urgency, using CDP throttling or a priority-aware server at the same nominal rate | Critical response completion time and the initial on-wire `Priority` header. Testing a mid-flight boost also requires a server that honors `PRIORITY_UPDATE` frames. |
 | [`automation`](repros/automation.mjs) | Main-thread and worker timings with CPU throttling, request interception with and without a handler delay, and Chromium’s routing and history behavior under Playwright’s settings | Compare loop times, elapsed time for uncached requests, warm-cache server requests, and `pageshow.persisted`. The repro applies the relevant Chromium flags and CDP commands directly. |
+| [`input-timing`](repros/input-timing.mjs) | The same click handler triggered by `element.click()`, a CDP press and release, and CDP with a timestamp 250 ms in the past | Check the handler time, Event Timing entries, interaction ID, and reported input delay. |
+| [`network-emulation`](repros/network-emulation.mjs) | Three server delays with request-level CDP latency off and at 100 ms, plus HTTP fetches at `packetLoss: 100` | Compare median time to response headers and count completed HTTP requests under the packet-loss setting. |
 
 The [measurement cases](references/measurement-cases.md) document the original runs and the CDP options that affect the comparisons.
 
