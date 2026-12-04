@@ -42,6 +42,8 @@ The following is only relevant if you want to reproduce (or contribute) cases (e
 | [`automation`](repros/automation.mjs) | Main-thread and worker timings with CPU throttling, request interception with and without a handler delay, and Chromium’s routing and history behavior under Playwright’s settings | Compare loop times, elapsed time for uncached requests, warm-cache server requests, and `pageshow.persisted`. The repro applies the relevant Chromium flags and CDP commands directly. |
 | [`input-timing`](repros/input-timing.mjs) | The same click handler triggered by `element.click()`, a CDP press and release, and CDP with a timestamp 250 ms in the past | Check the handler time, Event Timing entries, interaction ID, and reported input delay. |
 | [`network-emulation`](repros/network-emulation.mjs) | Three server delays with request-level CDP latency off and at 100 ms, plus HTTP fetches at `packetLoss: 100` | Compare median time to response headers and count completed HTTP requests under the packet-loss setting. |
+| [`coverage`](repros/coverage.mjs) | Code compiled during block coverage, the same code after stopping and warming it again, and freshly compiled code with coverage off | Median loop timings with matching checksums. Look at whether a warmup alone restores the timing. |
+| [`snapshot-layout`](repros/snapshot-layout.mjs) | A geometry read immediately after a width change, with a DOM or accessibility snapshot in between, and with no inspection | Compare elapsed read time and Chrome’s layout counts before and during the read. The fixture checks that the returned geometry matches. |
 
 The [measurement cases](references/measurement-cases.md) document the original runs and the CDP options that affect the comparisons.
 
