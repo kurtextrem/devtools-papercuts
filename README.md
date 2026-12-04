@@ -1,7 +1,7 @@
-# DevTools trace papercuts
+# DevTools Trace Papercuts
 
 > [!NOTE]
-> If you're a human, this is the pair blog post that explains all of the covered papercuts: [TBD](link), part of the WebPerf Calendar 2026🎄
+> If you're a human, this is the pair blog post that explains all of the covered papercuts: [DevTools trace papercuts you and your agent should know about](https://calendar.perfplanet.com/2026/devtools-papercuts/), part of the WebPerf Calendar 2026🎄
 
 This repo documents Chrome DevTools trace & CDP papercuts, which can make agents or you spend time on optimizing numbers that appear higher just because you observe them through DevTools.
 
@@ -17,8 +17,6 @@ Alternatively, copy the [SKILL.md](SKILL.md) into a new directory inside an `.ag
 
 <sup>Tip: Have many skills installed? Check out my [skillzero](https://github.com/kurtextrem/skillzero) project, which can save tons of tokens.</sup>
 
-<br />
-<br />
 <br />
 
 <hr />
