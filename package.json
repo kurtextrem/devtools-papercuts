@@ -1,0 +1,15 @@
+{
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "repro": "node repros/run.mjs"
+  },
+  "dependencies": {
+    "@popperjs/core": "2.11.8",
+    "mitata": "1.0.34",
+    "wabt": "1.0.39"
+  }
+}
