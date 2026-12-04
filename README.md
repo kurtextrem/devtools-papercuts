@@ -38,6 +38,7 @@ The following is only relevant if you want to reproduce (or contribute) cases (e
 | [`wasm-debugger`](repros/wasm-debugger.mjs) | A warmed [Wasm loop](repros/wasm-debugger.wat) with zero, one, or two active debugger sessions | Timings and matching checksums. With a saved trace, look for `wasm.TopTierCompilation` after the last debugger disables. |
 | [`dom-tree`](repros/dom-tree.mjs) | Sibling insertion with the DOM domain off, enabled, and after `DOM.getDocument({depth: -1})` | Median insertion time and the insertion/removal notifications received after the full snapshot. |
 | [`console`](repros/console.mjs) | Logging the same object with Runtime events off and on | Median time per log call and `Runtime.consoleAPICalled` count. |
+| [`network-priority`](repros/network-priority.mjs) | Four concurrent HTTP/2 downloads at equal urgency and with one request at higher initial urgency, using CDP throttling or a priority-aware server at the same nominal rate | Critical response completion time and the initial on-wire `Priority` header. Testing a mid-flight boost also requires a server that honors `PRIORITY_UPDATE` frames. |
 
 The [measurement cases](references/measurement-cases.md) document the original runs and the CDP options that affect the comparisons.
 
@@ -46,14 +47,15 @@ The [measurement cases](references/measurement-cases.md) document the original r
 Use Node.js 22 or newer and an installed Chrome or Chromium. Run these commands from this folder.
 
 ```sh
-npm ci
+npm install
 
 # npm run repro -- <name>
 npm run repro -- timers
+npm run repro -- network-priority
 npm run repro -- all
 ```
 
-Set `CHROME_PATH` to the browser executable if Chrome is installed somewhere else. Each case starts a separate headless browser with a temporary profile.
+Set `CHROME_PATH` to the browser executable if Chrome is installed somewhere else. Each case starts a separate headless browser with a temporary profile. The network priority repro uses OpenSSL to generate a temporary local TLS certificate.
 
 ### Inspect a trace
 

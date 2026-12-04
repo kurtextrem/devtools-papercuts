@@ -105,7 +105,7 @@ async function saveTrace(send, handle, path) {
   }
 }
 
-export async function withChrome(run, { width = 1280, height = 900 } = {}) {
+export async function withChrome(run, { width = 1280, height = 900, chromeArgs = [] } = {}) {
   const executable = await findChrome();
   const mitata = await readFile(new URL('lib.mjs', import.meta.resolve('mitata')));
   const popper = await readFile(new URL('../umd/popper.js', import.meta.resolve('@popperjs/core')));
@@ -139,7 +139,7 @@ export async function withChrome(run, { width = 1280, height = 900 } = {}) {
     child = spawn(executable, [
       '--headless=new', '--remote-debugging-pipe', '--no-first-run', '--no-default-browser-check',
       '--disable-background-networking', '--disable-component-update', '--disable-sync',
-      `--user-data-dir=${profile}`, `--window-size=${width},${height}`, pageUrl,
+      `--user-data-dir=${profile}`, `--window-size=${width},${height}`, ...chromeArgs, pageUrl,
     ], { stdio: ['ignore', 'ignore', 'pipe', 'pipe', 'pipe'] });
     const connection = connect(child);
     ({ send } = connection);
